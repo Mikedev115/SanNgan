@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { transactions } from '../../state/app.svelte';
+  import { suppliers, transactions } from '../../state/app.svelte';
   import { nav } from '../../state/nav.svelte';
+  import HelpPopover from '../../ui/HelpPopover.svelte';
   import GroupedTransactions from './GroupedTransactions.svelte';
   import SupplierMasterTable from './SupplierMasterTable.svelte';
   import TransactionDetail from './TransactionDetail.svelte';
@@ -23,8 +24,32 @@
 
   type ViewMode = (typeof VIEW_MODES)[number]['key'];
 
+  const MINIBASE_HELP = [
+    { term: 'ทรานแซกชัน', text: 'ตารางรายการสั่งซื้อ/ขาย พร้อมยอดรวมและสถานะ' },
+    { term: 'Master', text: 'ตารางซัพพลายเออร์ที่คอลัมน์ "ซัพพลายเออร์" อ้างอิงอยู่' },
+    { term: 'ตาราง / จัดกลุ่ม', text: 'สลับระหว่างตารางปกติกับมุมมองจัดกลุ่มตามซัพพลายเออร์' },
+    { term: 'ค้นหา', text: 'กรองด้วยเลขที่ รายการ ซัพพลายเออร์ หรือสถานะ' },
+    { term: 'คลิกแถว', text: 'เปิดรายละเอียด เปลี่ยนซัพพลายเออร์ และดูไฟล์แนบ' },
+  ];
+
   let tab = $state<TabKey>('transactions');
   let viewMode = $state<ViewMode>('table');
+  let query = $state('');
+
+  const supplierNames = $derived(new Map(suppliers.map((s) => [s.id, s.name])));
+  const filteredTransactions = $derived.by(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return transactions;
+    return transactions.filter((tx) => {
+      const supplierName = supplierNames.get(tx.supplierId) ?? '';
+      return (
+        tx.code.toLowerCase().includes(needle) ||
+        tx.title.toLowerCase().includes(needle) ||
+        tx.status.toLowerCase().includes(needle) ||
+        supplierName.toLowerCase().includes(needle)
+      );
+    });
+  });
 
   const activeTransaction = $derived(
     transactions.find((tx) => tx.id === nav.activeTransactionId) ?? null,
@@ -45,9 +70,16 @@
   aria-labelledby="minibase-view-title"
 >
   <header class="min-w-0">
-    <h1 id="minibase-view-title" class="text-xl font-semibold tracking-tight text-ink">
-      {heading}
-    </h1>
+    <div class="flex min-w-0 items-center gap-2">
+      <h1 id="minibase-view-title" class="text-xl font-semibold tracking-tight text-ink">
+        {heading}
+      </h1>
+      <HelpPopover
+        title="ฐานข้อมูล"
+        intro="ตารางทรานแซกชันและ Master ซัพพลายเออร์ พร้อมเอกสารแนบในแต่ละขั้นตอน"
+        items={MINIBASE_HELP}
+      />
+    </div>
     <p class="mt-1 text-[13px] text-muted">{lead}</p>
   </header>
 
@@ -101,15 +133,29 @@
           {/each}
         </div>
 
+        <input
+          type="search"
+          bind:value={query}
+          placeholder="ค้นหาเลขที่ / รายการ / ซัพพลายเออร์"
+          aria-label="ค้นหาทรานแซกชัน"
+          class="h-8 min-w-0 flex-1 basis-44 rounded-md border border-border bg-surface px-2.5 text-xs text-ink placeholder:text-muted max-lg:h-11"
+        />
+
         <span class="tnum shrink-0 text-xs text-muted">
-          {transactions.length} รายการ
+          {filteredTransactions.length} รายการ
         </span>
       </div>
 
-      {#if viewMode === 'table'}
-        <TransactionTable rows={transactions} />
+      {#if filteredTransactions.length === 0}
+        <p
+          class="rounded-lg border border-dashed border-border bg-surface px-4 py-8 text-center text-[13px] text-muted"
+        >
+          ไม่พบรายการที่ค้นหา
+        </p>
+      {:else if viewMode === 'table'}
+        <TransactionTable rows={filteredTransactions} />
       {:else}
-        <GroupedTransactions />
+        <GroupedTransactions rows={filteredTransactions} />
       {/if}
     </div>
   {:else}

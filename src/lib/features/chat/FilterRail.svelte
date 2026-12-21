@@ -61,7 +61,7 @@
         : 'text-muted hover:bg-ink/5 hover:text-ink'}"
       aria-pressed={active === option.key}
       aria-label={`${option.label} (${counts[option.key]})`}
-      title={`${option.label} (${counts[option.key]})`}
+      title={`${option.title} — ${option.hint}`}
       onclick={() => onSelect(option.key)}
     >
       <span class="relative inline-flex">
@@ -73,7 +73,7 @@
             : 'bg-accent-soft text-accent'}">{counts[option.key]}</span
         >
       </span>
-      <span class="hidden max-w-full text-center break-words xl:block">{option.label}</span>
+      <span class="max-w-full text-center text-[10px] leading-tight break-words">{option.label}</span>
     </button>
   {/each}
 </nav>

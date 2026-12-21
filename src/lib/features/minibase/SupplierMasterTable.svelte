@@ -1,5 +1,6 @@
 <script lang="ts">
   import { suppliers, transactions } from '../../state/app.svelte';
+  import FieldTypeIcon from './FieldTypeIcon.svelte';
 
   const MOBILE_QUERY = '(max-width: 47.999rem)';
   const hasMatchMedia = typeof window !== 'undefined' && typeof window.matchMedia === 'function';
@@ -67,31 +68,31 @@
             scope="col"
             class="sticky top-0 z-10 rounded-tl-lg border-b border-border/70 bg-bg/90 px-3 py-2.5 text-xs font-medium text-muted"
           >
-            รหัส
+            <span class="inline-flex items-center gap-1.5"><FieldTypeIcon kind="text" />รหัส</span>
           </th>
           <th
             scope="col"
             class="sticky top-0 z-10 border-b border-border/70 bg-bg/90 px-3 py-2.5 text-xs font-medium text-muted"
           >
-            ชื่อ
+            <span class="inline-flex items-center gap-1.5"><FieldTypeIcon kind="text" />ชื่อ</span>
           </th>
           <th
             scope="col"
             class="sticky top-0 z-10 border-b border-border/70 bg-bg/90 px-3 py-2.5 text-xs font-medium text-muted"
           >
-            ผู้ติดต่อ
+            <span class="inline-flex items-center gap-1.5"><FieldTypeIcon kind="text" />ผู้ติดต่อ</span>
           </th>
           <th
             scope="col"
             class="sticky top-0 z-10 border-b border-border/70 bg-bg/90 px-3 py-2.5 text-xs font-medium text-muted"
           >
-            เบอร์
+            <span class="inline-flex items-center gap-1.5"><FieldTypeIcon kind="text" />เบอร์</span>
           </th>
           <th
             scope="col"
-            class="sticky top-0 z-10 rounded-tr-lg border-b border-border bg-bg px-3 py-2 text-right text-xs font-medium text-muted"
+            class="sticky top-0 z-10 rounded-tr-lg border-b border-border/70 bg-bg/90 px-3 py-2.5 text-right text-xs font-medium text-muted"
           >
-            จำนวนรายการ
+            <span class="inline-flex w-full items-center justify-end gap-1.5"><FieldTypeIcon kind="number" />จำนวนรายการ</span>
           </th>
         </tr>
       </thead>

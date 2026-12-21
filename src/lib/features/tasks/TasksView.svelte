@@ -1,21 +1,31 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import type { Task } from '../../domain/types';
-  import { overdueTasks, tasks } from '../../state/app.svelte';
+  import { me, overdueTasks, tasks } from '../../state/app.svelte';
   import { nav } from '../../state/nav.svelte';
+  import HelpPopover from '../../ui/HelpPopover.svelte';
   import AiChaserPanel from '../chaser/AiChaserPanel.svelte';
   import TaskBoard from './TaskBoard.svelte';
   import TaskDetail from './TaskDetail.svelte';
   import { sortTasksForBoard } from './taskUtils';
 
-  type TaskFilter = 'all' | 'overdue';
+  type TaskFilter = 'all' | 'mine' | 'overdue';
 
   const heading = 'งาน';
   const lead = 'ติดตามงานที่สร้างจากข้อความในแชทและงานค้างทั้งหมดในที่เดียว';
 
   const filters: readonly { key: TaskFilter; label: string }[] = [
     { key: 'all', label: 'ทั้งหมด' },
+    { key: 'mine', label: 'ของฉัน' },
     { key: 'overdue', label: 'เลยกำหนด' },
+  ];
+
+  const TASK_HELP = [
+    { term: 'บอร์ด', text: '4 คอลัมน์ตามสถานะ: รอรับ → กำลังทำ → รอลูกค้า → เสร็จแล้ว' },
+    { term: 'ของฉัน', text: 'งานที่มอบหมายให้บัญชีของคุณ (มิ้นต์)' },
+    { term: 'เลยกำหนด', text: 'งานที่ยังไม่เสร็จและพ้นกำหนดส่งแล้ว' },
+    { term: 'วงกลมเช็ก', text: 'กดบนการ์ดเพื่อปิดงานทันที แตะอีกครั้งเพื่อเปิดกลับ' },
+    { term: 'AI Chaser', text: 'สรุปงานค้าง ตัวอย่างข้อความแจ้งเตือน และปุ่มส่งเตือน' },
   ];
 
   let filter = $state<TaskFilter>('all');
@@ -27,12 +37,15 @@
   const overdueIds = $derived(new Set(overdue.map((task) => task.id)));
   const counts = $derived<Record<TaskFilter, number>>({
     all: tasks.length,
+    mine: tasks.filter((task) => task.assigneeId === me.id).length,
     overdue: overdue.length,
   });
   const visibleTasks = $derived<Task[]>(
     filter === 'overdue'
       ? tasks.filter((task) => overdueIds.has(task.id)).sort(sortTasksForBoard)
-      : [...tasks].sort(sortTasksForBoard),
+      : filter === 'mine'
+        ? tasks.filter((task) => task.assigneeId === me.id).sort(sortTasksForBoard)
+        : [...tasks].sort(sortTasksForBoard),
   );
   const activeTask = $derived(tasks.find((task) => task.id === nav.activeTaskId) ?? null);
 
@@ -114,9 +127,16 @@
   <header class="flex min-w-0 flex-col gap-3">
     <div class="flex min-w-0 flex-wrap items-start justify-between gap-3">
       <div class="min-w-0 flex-1 basis-56">
-        <h1 id="tasks-view-title" class="text-xl font-semibold tracking-tight text-ink">
-          {heading}
-        </h1>
+        <div class="flex min-w-0 items-center gap-2">
+          <h1 id="tasks-view-title" class="text-xl font-semibold tracking-tight text-ink">
+            {heading}
+          </h1>
+          <HelpPopover
+            title="งาน"
+            intro="ติดตามงานที่สร้างจากแชทและงานค้างทั้งหมดในที่เดียว"
+            items={TASK_HELP}
+          />
+        </div>
         <p class="mt-1 text-[13px] text-muted">{lead}</p>
       </div>
 
@@ -166,8 +186,13 @@
         <div
           class="flex flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-border bg-surface px-4 py-10 text-center"
         >
-          <p class="text-sm font-medium text-ink">ไม่มีงานที่เลยกำหนดในขณะนี้</p>
-          <p class="text-sm text-muted">งานที่ยังไม่เสร็จและพ้นกำหนดส่งจะแสดงที่นี่</p>
+          {#if filter === 'overdue'}
+            <p class="text-sm font-medium text-ink">ไม่มีงานที่เลยกำหนดในขณะนี้</p>
+            <p class="text-sm text-muted">งานที่ยังไม่เสร็จและพ้นกำหนดส่งจะแสดงที่นี่</p>
+          {:else}
+            <p class="text-sm font-medium text-ink">ไม่พบงานในตัวกรองนี้</p>
+            <p class="text-sm text-muted">ลองเลือกตัวกรองอื่นหรือแสดงงานทั้งหมด</p>
+          {/if}
           <button
             type="button"
             class="btn-soft mt-2 inline-flex min-h-9 max-lg:min-h-11 items-center rounded-md px-3 py-1.5 text-[13px] font-medium"

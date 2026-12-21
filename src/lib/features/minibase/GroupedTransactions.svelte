@@ -1,9 +1,12 @@
 <script lang="ts">
+  import type { Transaction } from '../../domain/types';
   import { transactionsGroupedBySupplier } from '../../state/app.svelte';
   import TransactionTable from './TransactionTable.svelte';
   import { formatBaht } from './format';
 
-  const groups = $derived(transactionsGroupedBySupplier());
+  let { rows }: { rows: Transaction[] } = $props();
+
+  const groups = $derived(transactionsGroupedBySupplier(rows));
 </script>
 
 {#if groups.length === 0}

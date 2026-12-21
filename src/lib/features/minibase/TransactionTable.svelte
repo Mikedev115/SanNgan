@@ -2,6 +2,7 @@
   import type { Transaction } from '../../domain/types';
   import { suppliers } from '../../state/app.svelte';
   import { nav } from '../../state/nav.svelte';
+  import FieldTypeIcon from './FieldTypeIcon.svelte';
   import {
     formatBaht,
     formatThaiDate,
@@ -122,43 +123,43 @@
               scope="col"
               class="sticky top-0 z-10 rounded-tl-lg border-b border-border/70 bg-bg/90 px-3 py-2.5 text-xs font-medium text-muted"
             >
-              เลขที่
+              <span class="inline-flex items-center gap-1.5"><FieldTypeIcon kind="text" />เลขที่</span>
             </th>
             <th
               scope="col"
               class="sticky top-0 z-10 hidden border-b border-border/70 bg-bg/90 px-3 py-2.5 text-xs font-medium text-muted xl:table-cell"
             >
-              วันที่
+              <span class="inline-flex items-center gap-1.5"><FieldTypeIcon kind="date" />วันที่</span>
             </th>
             <th
               scope="col"
               class="sticky top-0 z-10 border-b border-border/70 bg-bg/90 px-3 py-2.5 text-xs font-medium text-muted"
             >
-              รายการ
+              <span class="inline-flex items-center gap-1.5"><FieldTypeIcon kind="text" />รายการ</span>
             </th>
             <th
               scope="col"
               class="sticky top-0 z-10 border-b border-border/70 bg-bg/90 px-3 py-2.5 text-xs font-medium text-muted"
             >
-              ซัพพลายเออร์
+              <span class="inline-flex items-center gap-1.5"><FieldTypeIcon kind="select" />ซัพพลายเออร์</span>
             </th>
             <th
               scope="col"
               class="sticky top-0 z-10 border-b border-border/70 bg-bg/90 px-3 py-2.5 text-xs font-medium text-muted"
             >
-              สถานะ
+              <span class="inline-flex items-center gap-1.5"><FieldTypeIcon kind="select" />สถานะ</span>
             </th>
             <th
               scope="col"
-              class="sticky top-0 z-10 border-b border-border bg-bg px-3 py-2 text-right text-xs font-medium text-muted"
+              class="sticky top-0 z-10 border-b border-border/70 bg-bg/90 px-3 py-2.5 text-right text-xs font-medium text-muted"
             >
-              ยอดรวม
+              <span class="inline-flex w-full items-center justify-end gap-1.5"><FieldTypeIcon kind="number" />ยอดรวม</span>
             </th>
             <th
               scope="col"
-              class="sticky top-0 z-10 hidden rounded-tr-lg border-b border-border bg-bg px-3 py-2 text-right text-xs font-medium text-muted xl:table-cell"
+              class="sticky top-0 z-10 hidden rounded-tr-lg border-b border-border/70 bg-bg/90 px-3 py-2.5 text-right text-xs font-medium text-muted xl:table-cell"
             >
-              ไฟล์แนบ
+              <span class="inline-flex w-full items-center justify-end gap-1.5"><FieldTypeIcon kind="attach" />ไฟล์แนบ</span>
             </th>
           </tr>
         </thead>

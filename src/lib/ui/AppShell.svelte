@@ -2,7 +2,7 @@
   import type { Snippet } from 'svelte';
   import BrandMark from '../brand/BrandMark.svelte';
   import type { Dept, ViewKey } from '../domain/types';
-  import { me } from '../state/app.svelte';
+  import { me, rooms } from '../state/app.svelte';
   import { nav, navigate } from '../state/nav.svelte';
 
   let { children }: { children: Snippet } = $props();
@@ -36,8 +36,13 @@
       .toUpperCase() || '?',
   );
   const deptLabel = $derived(DEPT_LABEL[me.dept] ?? me.dept);
+  const unreadTotal = $derived(rooms.reduce((sum, room) => sum + room.unreadCount, 0));
   const items = $derived(
-    NAV_ITEMS.map((item) => ({ ...item, active: nav.view === item.view })),
+    NAV_ITEMS.map((item) => ({
+      ...item,
+      active: nav.view === item.view,
+      badge: item.view === 'chat' ? unreadTotal : 0,
+    })),
   );
 </script>
 
@@ -114,6 +119,9 @@
         >
           {@render navIcon(item.view)}
           <span class="truncate">{item.label}</span>
+          {#if item.badge > 0}
+            <span class="tnum ml-auto rounded-full bg-accent px-1.5 text-[10px] font-semibold leading-4 text-surface" aria-hidden="true">{item.badge}</span>
+          {/if}
         </button>
       {/each}
     </nav>

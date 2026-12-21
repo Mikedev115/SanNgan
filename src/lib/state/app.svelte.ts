@@ -320,9 +320,9 @@ export function overdueTasks(now: string | Date = NOW): Task[] {
 }
 
 // ── Mini-Base (transactions grouped by supplier) ─────────────────────────
-export function transactionsGroupedBySupplier(): SupplierGroup[] {
+export function transactionsGroupedBySupplier(rows: Transaction[] = transactions): SupplierGroup[] {
   const bySupplier = new Map<string, Transaction[]>();
-  for (const tx of transactions) {
+  for (const tx of rows) {
     const rows = bySupplier.get(tx.supplierId);
     if (rows) rows.push(tx);
     else bySupplier.set(tx.supplierId, [tx]);

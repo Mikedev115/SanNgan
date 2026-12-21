@@ -2,11 +2,24 @@
   import type { FilterKey, Room } from '../../domain/types';
   import { markRoomRead, rooms, threads, visibleRooms } from '../../state/app.svelte';
   import { nav } from '../../state/nav.svelte';
+  import HelpPopover from '../../ui/HelpPopover.svelte';
   import { FILTER_OPTIONS } from './filters';
   import ChatPane from './ChatPane.svelte';
   import FilterRail from './FilterRail.svelte';
   import RoomList from './RoomList.svelte';
   import ThreadPanel from './ThreadPanel.svelte';
+
+  const CHAT_HELP_INTRO =
+    'กล่องข้อความรวมของทีม — เลือกตัวกรองด้านซ้ายเพื่อกรองห้อง แล้วเลือกห้องเพื่ออ่านหรือตอบกลับ';
+  const CHAT_HELP = [
+    ...FILTER_OPTIONS.map((option) => ({
+      term: option.label,
+      text: `${option.title} — ${option.hint}`,
+    })),
+    { term: 'ดูเธอ', text: 'เปิดเธรดของข้อความนั้นเพื่อคุยต่อโดยไม่ตีกับแชทหลัก' },
+    { term: 'สร้างงาน', text: 'แปลงข้อความเป็นการ์ดงานไปที่หน้า "งาน"' },
+    { term: 'LINE Bridge', text: 'ห้องจากกลุ่ม LINE — ตอบกลับผ่าน Bridge ได้จากช่องพิมพ์' },
+  ];
 
   const DESKTOP_QUERY = '(min-width: 75rem)';
   const MOBILE_QUERY = '(max-width: 47.999rem)';
@@ -118,6 +131,12 @@
       <div
         class="flex min-h-0 min-w-0 flex-1 flex-col border-r border-border bg-surface md:w-60 md:flex-none xl:w-[232px] min-[1360px]:w-[248px]"
       >
+        <div class="flex shrink-0 items-center justify-between gap-2 border-b border-border px-3 py-2">
+          <h2 class="text-[13px] font-semibold text-ink">
+            ห้องแชท <span class="tnum font-normal text-muted">· {filteredRooms.length}</span>
+          </h2>
+          <HelpPopover title="แชท" intro={CHAT_HELP_INTRO} items={CHAT_HELP} align="right" />
+        </div>
         <RoomList
           rooms={filteredRooms}
           activeRoomId={nav.activeRoomId}
