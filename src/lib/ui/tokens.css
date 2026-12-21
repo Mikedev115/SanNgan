@@ -1,0 +1,43 @@
+/* SanNgan design tokens — warm paper + deep green ink.
+   Surfaces follow an Apple-like calm: generous radii, layered soft shadows, one accent.
+   Tailwind v4 @theme: each token becomes a CSS variable and a utility. */
+
+@theme static {
+  /* Palette — brand colours kept as-is, plus derived strong shades */
+  --color-bg: #f4f1ea;
+  --color-surface: #fffdf8;
+  --color-ink: #1b241f;
+  --color-muted: #5f6d65;
+  --color-border: #d9d3c5;
+  --color-border-strong: #c2b9a5;
+  --color-accent: #0e6b52;
+  --color-accent-strong: #0a5742;
+  --color-accent-soft: #e6f1ec;
+  --color-warning: #b45309;
+  --color-danger: #b42318;
+
+  /* Typography — self-hosted via @fontsource in main.ts */
+  --font-sans: 'IBM Plex Sans Thai', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radii — sm 8px / md 12px / lg 18px / xl 24px */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  /* Elevation — cards, lifted hover cards, popovers and sheets */
+  --shadow-card: 0 1px 2px rgb(27 36 31 / 0.05), 0 10px 28px -18px rgb(27 36 31 / 0.22);
+  --shadow-lift: 0 2px 6px rgb(27 36 31 / 0.06), 0 18px 36px -18px rgb(27 36 31 / 0.3);
+  --shadow-pop: 0 24px 64px -18px rgb(27 36 31 / 0.32), 0 2px 8px rgb(27 36 31 / 0.08);
+
+  /* Motion — one signature curve plus a drawer curve, shared by every control */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Breakpoints — mobile < 48rem, tablet 48–74.99rem, desktop >= 75rem (1200px) */
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 75rem;
+}
