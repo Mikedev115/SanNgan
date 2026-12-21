@@ -107,9 +107,9 @@
   onclick={handleDialogClick}
 >
   <div class="viewer-panel">
-    <header class="flex shrink-0 items-start gap-3 border-b border-border/70 px-4 py-3 md:px-5">
+    <header class="flex shrink-0 items-start gap-3 border-b border-border px-4 py-2.5 md:px-5">
       <span
-        class="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-bg text-accent"
+        class="flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-bg text-accent"
         aria-hidden="true"
       >
         {#if attachment.kind === 'quotation'}
@@ -159,7 +159,7 @@
       <button
         bind:this={closeButton}
         type="button"
-        class="-mr-1 flex size-10 max-lg:size-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-bg hover:text-ink"
+        class="-mr-1 flex size-8 max-lg:size-11 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-ink/5 hover:text-ink"
         aria-label="ปิดตัวดูไฟล์แนบ"
         onclick={onClose}
       >
@@ -182,7 +182,7 @@
     <div class="viewer-body min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain bg-bg p-3 md:p-5">
       {#if quotation}
         <svg
-          class="mx-auto block h-auto w-full min-w-[560px] max-w-[720px] rounded-lg shadow-pop"
+          class="mx-auto block h-auto w-full min-w-[560px] max-w-[720px] rounded-sm shadow-pop"
           viewBox="0 0 720 1018"
           role="img"
           aria-label={`ใบเสนอราคา ${quotation.docNumber} จาก ${quotation.seller} ถึง ${quotation.customer} ยอดรวม ${formatBaht(quotation.total)}`}
@@ -367,7 +367,7 @@
         </svg>
       {:else if isPhoto}
         <figure class="mx-auto flex w-full max-w-[640px] min-w-0 flex-col">
-          <div class="overflow-hidden rounded-2xl border border-border/70 bg-bg shadow-card">
+          <div class="overflow-hidden rounded-md border border-border bg-bg">
             <svg
               viewBox="0 0 640 420"
               class="block h-auto w-full"
@@ -608,9 +608,7 @@
 
   .viewer-dialog::backdrop {
     background-color: color-mix(in srgb, var(--color-ink) 55%, transparent);
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
-    animation: viewer-fade 160ms ease-out;
+    animation: viewer-fade 140ms ease-out;
   }
 
   .viewer-panel {
@@ -625,13 +623,13 @@
     background-color: var(--color-surface);
     color: var(--color-ink);
     box-shadow: var(--shadow-pop);
-    animation: viewer-in 240ms var(--ease-out);
+    animation: viewer-in 160ms ease-out;
   }
 
   @keyframes viewer-in {
     from {
       opacity: 0;
-      transform: translateY(10px) scale(0.97);
+      transform: translateY(6px) scale(0.985);
     }
     to {
       opacity: 1;

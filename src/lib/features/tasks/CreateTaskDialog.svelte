@@ -260,7 +260,7 @@
         </div>
         <button
           type="button"
-          class="-mr-1 flex size-9 max-lg:size-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-bg hover:text-ink"
+          class="-mr-1 flex size-8 max-lg:size-11 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-ink/5 hover:text-ink"
           aria-label="ปิดหน้าต่างสร้างงาน"
           onclick={closeDialog}
         >
@@ -396,7 +396,7 @@
               {#each quickDates as quick (quick.key)}
                 <button
                   type="button"
-                  class="fchip inline-flex min-h-8 max-lg:min-h-11 items-center rounded-full px-3.5 py-1.5 text-xs font-medium"
+                  class="fchip inline-flex min-h-8 max-lg:min-h-11 items-center rounded-md px-2.5 py-1.5 text-xs font-medium"
                   aria-pressed={dueDate === quick.value}
                   onclick={() => chooseQuickDate(quick.value)}
                 >
@@ -424,14 +424,14 @@
         <div class="flex items-center justify-end gap-2">
           <button
             type="button"
-            class="btn-outline min-h-10 max-lg:min-h-11 rounded-full px-5 py-2 text-sm font-medium"
+            class="btn-outline min-h-10 max-lg:min-h-11 rounded-md px-3.5 py-1.5 text-[13px] font-medium"
             onclick={closeDialog}
           >
             ยกเลิก
           </button>
           <button
             type="submit"
-            class="btn-primary min-h-10 max-lg:min-h-11 rounded-full px-5 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+            class="btn-primary min-h-10 max-lg:min-h-11 rounded-md px-3.5 py-1.5 text-[13px] font-medium disabled:cursor-not-allowed"
             disabled={submitting}
           >
             สร้างงาน
@@ -457,9 +457,7 @@
 
   .task-dialog::backdrop {
     background-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
-    animation: task-backdrop-in 160ms ease-out;
+    animation: task-backdrop-in 140ms ease-out;
   }
 
   .task-panel {
@@ -473,17 +471,17 @@
     background-color: var(--color-surface);
     color: var(--color-ink);
     box-shadow: var(--shadow-pop);
-    animation: task-dialog-in 220ms var(--ease-out);
+    animation: task-dialog-in 160ms ease-out;
   }
 
   .task-dialog[open] .task-panel {
-    animation: task-dialog-in 220ms var(--ease-out);
+    animation: task-dialog-in 160ms ease-out;
   }
 
   @keyframes task-dialog-in {
     from {
       opacity: 0;
-      transform: translateY(10px) scale(0.97);
+      transform: translateY(6px) scale(0.985);
     }
     to {
       opacity: 1;

@@ -51,7 +51,7 @@
   }
 </script>
 
-<div class="glass shrink-0 border-t border-border/70 px-3 py-3">
+<div class="shrink-0 border-t border-border bg-surface px-3 py-2.5">
   <form
     class="flex min-w-0 items-end gap-2"
     onsubmit={(event) => {
@@ -65,15 +65,15 @@
       rows={1}
       aria-label={ariaLabel}
       placeholder={placeholder}
-      class="max-h-36 min-h-10 max-lg:min-h-11 min-w-0 flex-1 resize-none rounded-2xl border border-border bg-surface px-4 py-2 text-sm leading-6 text-ink shadow-[inset_0_1px_2px_rgb(27_36_31/0.04)] transition-[border-color,box-shadow] duration-200 placeholder:text-muted focus:border-accent focus:shadow-[0_0_0_4px_var(--color-accent-soft)] focus:outline-none"
+      class="max-h-36 min-h-10 max-lg:min-h-11 min-w-0 flex-1 resize-none rounded-md border border-border bg-bg/40 px-3 py-2 text-sm leading-6 text-ink placeholder:text-muted"
       oninput={autosize}
       onkeydown={handleKeydown}
     ></textarea>
     <button
       type="submit"
-      class="btn-primary flex h-10 max-lg:h-11 shrink-0 items-center justify-center rounded-full disabled:cursor-not-allowed disabled:opacity-40 {showSendLabel
-        ? 'min-w-10 max-lg:min-w-11 gap-1.5 px-2.5 md:px-4'
-        : 'w-10 max-lg:w-11'}"
+      class="btn-primary flex h-9 max-lg:h-11 shrink-0 items-center justify-center rounded-md disabled:cursor-not-allowed {showSendLabel
+        ? 'min-w-9 max-lg:min-w-11 gap-1.5 px-2.5 md:px-3.5'
+        : 'w-9 max-lg:w-11'}"
       aria-label={sendLabel}
       disabled={!canSend}
     >

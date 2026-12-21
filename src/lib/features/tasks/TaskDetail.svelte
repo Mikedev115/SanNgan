@@ -226,7 +226,7 @@
       <button
         bind:this={closeButton}
         type="button"
-        class="-mr-1 flex size-10 max-lg:size-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-bg hover:text-ink"
+        class="-mr-1 flex size-8 max-lg:size-11 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-ink/5 hover:text-ink"
         aria-label="ปิดรายละเอียดงาน"
         onclick={close}
       >
@@ -261,12 +261,12 @@
           <h3 id="task-source-heading" class="text-sm font-semibold text-ink">ที่มาของงาน</h3>
           {#if task.sourceRoomId}
             <div
-              class="mt-2 flex min-w-0 flex-col gap-2.5 rounded-2xl border border-border/70 bg-bg px-3.5 py-3"
+              class="mt-2 flex min-w-0 flex-col gap-2.5 rounded-md border border-border bg-bg px-3 py-2.5"
             >
               <p class="min-w-0 truncate text-sm text-ink">จากแชท · {sourceRoomName}</p>
               <button
                 type="button"
-                class="btn-soft inline-flex min-h-10 max-lg:min-h-11 w-full items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium"
+                class="btn-soft inline-flex min-h-10 max-lg:min-h-11 w-full items-center justify-center gap-2 rounded-md px-3 py-1.5 text-[13px] font-medium"
                 onclick={goToSource}
               >
                 <svg
@@ -387,9 +387,7 @@
           </h3>
 
           {#if commentViews.length === 0}
-            <p
-              class="mt-2 rounded-2xl border border-dashed border-border bg-bg px-3.5 py-3 text-sm text-muted"
-            >
+            <p class="mt-2 rounded-md border border-dashed border-border bg-bg px-3 py-2.5 text-[13px] text-muted">
               ยังไม่มีความเห็น เพิ่มความเห็นแรกได้ด้านล่างนี้
             </p>
           {:else}
@@ -399,9 +397,7 @@
               aria-label="ความเห็นในงาน"
             >
               {#each commentViews as comment (comment.id)}
-                <li
-                  class="flex min-w-0 gap-2.5 rounded-2xl border border-border/70 bg-bg px-3.5 py-3"
-                >
+                <li class="flex min-w-0 gap-2.5 rounded-md border border-border bg-bg px-3 py-2.5">
                   <span
                     class="flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold"
                     style={comment.tone}
@@ -446,7 +442,7 @@
             <div class="flex justify-end">
               <button
                 type="submit"
-                class="btn-primary inline-flex min-h-10 max-lg:min-h-11 items-center justify-center rounded-full px-5 py-2 text-sm font-semibold"
+                class="btn-primary inline-flex min-h-10 max-lg:min-h-11 items-center justify-center rounded-md px-3.5 py-1.5 text-[13px] font-medium"
               >
                 ส่งความเห็น
               </button>
@@ -476,9 +472,7 @@
 
   .task-sheet::backdrop {
     background-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
-    animation: task-sheet-fade 160ms ease-out;
+    animation: task-sheet-fade 140ms ease-out;
   }
 
   .task-sheet-panel {
@@ -489,11 +483,10 @@
     max-height: 100dvh;
     overflow: hidden;
     border-left: 1px solid var(--color-border);
-    border-radius: var(--radius-xl) 0 0 var(--radius-xl);
     background-color: var(--color-surface);
     color: var(--color-ink);
     box-shadow: var(--shadow-pop);
-    animation: task-sheet-in 280ms var(--ease-drawer);
+    animation: task-sheet-in 200ms ease-out;
   }
 
   @keyframes task-sheet-in {
@@ -523,7 +516,6 @@
 
     .task-sheet-panel {
       border-left: 0;
-      border-radius: 0;
     }
   }
 </style>

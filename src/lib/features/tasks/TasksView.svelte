@@ -108,24 +108,21 @@
 </script>
 
 <section
-  class="flex w-full min-w-0 flex-col gap-5 px-4 py-6 md:px-7 xl:px-10"
+  class="flex w-full min-w-0 flex-col gap-4 px-4 py-4 md:px-6"
   aria-labelledby="tasks-view-title"
 >
-  <header class="flex min-w-0 flex-col gap-3.5">
+  <header class="flex min-w-0 flex-col gap-3">
     <div class="flex min-w-0 flex-wrap items-start justify-between gap-3">
       <div class="min-w-0 flex-1 basis-56">
-        <h1
-          id="tasks-view-title"
-          class="text-3xl font-semibold tracking-tight text-ink md:text-4xl md:leading-tight"
-        >
+        <h1 id="tasks-view-title" class="text-xl font-semibold tracking-tight text-ink">
           {heading}
         </h1>
-        <p class="mt-1.5 text-sm text-muted">{lead}</p>
+        <p class="mt-1 text-[13px] text-muted">{lead}</p>
       </div>
 
       <button
         type="button"
-        class="btn-soft inline-flex min-h-10 max-lg:min-h-11 shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium xl:hidden"
+        class="btn-soft inline-flex min-h-9 max-lg:min-h-11 shrink-0 items-center gap-2 rounded-md px-3 py-1.5 text-[13px] font-medium xl:hidden"
         aria-haspopup="dialog"
         aria-expanded={sheetOpen}
         onclick={openSheet}
@@ -152,12 +149,12 @@
       {#each filters as item (item.key)}
         <button
           type="button"
-          class="fchip inline-flex min-h-9 max-lg:min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium"
+          class="fchip inline-flex min-h-8 max-lg:min-h-11 shrink-0 items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium"
           aria-pressed={filter === item.key}
           onclick={() => (filter = item.key)}
         >
           <span class="whitespace-nowrap">{item.label}</span>
-          <span class="count tnum rounded-full px-1.5 text-[11px]">{counts[item.key]}</span>
+          <span class="count tnum text-[11px]">{counts[item.key]}</span>
         </button>
       {/each}
     </div>
@@ -167,13 +164,13 @@
     <div class="min-w-0 flex-1">
       {#if visibleTasks.length === 0}
         <div
-          class="flex flex-col items-center justify-center gap-1.5 rounded-3xl border border-dashed border-border bg-surface px-4 py-12 text-center"
+          class="flex flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-border bg-surface px-4 py-10 text-center"
         >
           <p class="text-sm font-medium text-ink">ไม่มีงานที่เลยกำหนดในขณะนี้</p>
           <p class="text-sm text-muted">งานที่ยังไม่เสร็จและพ้นกำหนดส่งจะแสดงที่นี่</p>
           <button
             type="button"
-            class="btn-soft mt-2 inline-flex min-h-9 max-lg:min-h-11 items-center rounded-full px-4 py-1.5 text-sm font-medium"
+            class="btn-soft mt-2 inline-flex min-h-9 max-lg:min-h-11 items-center rounded-md px-3 py-1.5 text-[13px] font-medium"
             onclick={() => (filter = 'all')}
           >
             แสดงงานทั้งหมด
@@ -240,9 +237,7 @@
 
   .chaser-sheet::backdrop {
     background-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
-    animation: chaser-sheet-fade 160ms ease-out;
+    animation: chaser-sheet-fade 140ms ease-out;
   }
 
   .chaser-sheet-panel {
@@ -253,11 +248,10 @@
     max-height: 100dvh;
     overflow: hidden;
     border-left: 1px solid var(--color-border);
-    border-radius: var(--radius-xl) 0 0 var(--radius-xl);
     background-color: var(--color-surface);
     color: var(--color-ink);
     box-shadow: var(--shadow-pop);
-    animation: chaser-sheet-in 280ms var(--ease-drawer);
+    animation: chaser-sheet-in 200ms ease-out;
   }
 
   @keyframes chaser-sheet-in {
@@ -287,7 +281,6 @@
 
     .chaser-sheet-panel {
       border-left: 0;
-      border-radius: 0;
     }
   }
 

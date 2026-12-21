@@ -161,7 +161,7 @@
       <button
         bind:this={closeButton}
         type="button"
-        class="-mr-1 flex size-10 max-lg:size-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-bg hover:text-ink"
+        class="-mr-1 flex size-8 max-lg:size-11 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-ink/5 hover:text-ink"
         aria-label="ปิดรายละเอียดทรานแซกชัน"
         onclick={close}
       >
@@ -227,7 +227,7 @@
 
           {#if transaction.steps.length === 0}
             <p
-              class="mt-2 rounded-2xl border border-dashed border-border bg-bg px-3.5 py-3 text-sm text-muted"
+              class="mt-2 rounded-md border border-dashed border-border bg-bg px-3 py-2.5 text-[13px] text-muted"
             >
               ยังไม่มีขั้นตอนในทรานแซกชันนี้
             </p>
@@ -260,12 +260,12 @@
                         <li class="min-w-0">
                           <button
                             type="button"
-                            class="flex min-h-12 w-full min-w-0 items-center gap-2.5 rounded-2xl border border-border/70 bg-bg px-3 py-2 text-left transition-colors hover:border-accent hover:bg-accent-soft/50"
+                            class="flex min-h-12 w-full min-w-0 items-center gap-2.5 rounded-md border border-border bg-bg px-2.5 py-2 text-left transition-colors hover:border-border-strong hover:bg-surface"
                             aria-label={`เปิดดู ${attachment.name}`}
                             onclick={() => openAttachment(attachment)}
                           >
                             <span
-                              class="flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-accent"
+                              class="flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-accent"
                               aria-hidden="true"
                             >
                               {#if attachment.kind === 'quotation'}
@@ -361,9 +361,7 @@
 
   .tx-sheet::backdrop {
     background-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(3px);
-    animation: tx-sheet-fade 160ms ease-out;
+    animation: tx-sheet-fade 140ms ease-out;
   }
 
   .tx-sheet-panel {
@@ -374,11 +372,10 @@
     max-height: 100dvh;
     overflow: hidden;
     border-left: 1px solid var(--color-border);
-    border-radius: var(--radius-xl) 0 0 var(--radius-xl);
     background-color: var(--color-surface);
     color: var(--color-ink);
     box-shadow: var(--shadow-pop);
-    animation: tx-sheet-in 280ms var(--ease-drawer);
+    animation: tx-sheet-in 200ms ease-out;
   }
 
   @keyframes tx-sheet-in {
@@ -408,7 +405,6 @@
 
     .tx-sheet-panel {
       border-left: 0;
-      border-radius: 0;
     }
   }
 </style>

@@ -1,5 +1,5 @@
 /* SanNgan design tokens — warm paper + deep green ink.
-   Surfaces follow an Apple-like calm: generous radii, layered soft shadows, one accent.
+   Tool-like surfaces: small radii, hairline borders, flat fills, one accent.
    Tailwind v4 @theme: each token becomes a CSS variable and a utility. */
 
 @theme static {
@@ -9,7 +9,7 @@
   --color-ink: #1b241f;
   --color-muted: #5f6d65;
   --color-border: #d9d3c5;
-  --color-border-strong: #c2b9a5;
+  --color-border-strong: #b9b09b;
   --color-accent: #0e6b52;
   --color-accent-strong: #0a5742;
   --color-accent-soft: #e6f1ec;
@@ -20,18 +20,18 @@
   --font-sans: 'IBM Plex Sans Thai', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Radii — sm 8px / md 12px / lg 18px / xl 24px */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  /* Radii — tight, tool-sized corners: 4 / 6 / 8 / 10px */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
 
-  /* Elevation — cards, lifted hover cards, popovers and sheets */
-  --shadow-card: 0 1px 2px rgb(27 36 31 / 0.05), 0 10px 28px -18px rgb(27 36 31 / 0.22);
-  --shadow-lift: 0 2px 6px rgb(27 36 31 / 0.06), 0 18px 36px -18px rgb(27 36 31 / 0.3);
-  --shadow-pop: 0 24px 64px -18px rgb(27 36 31 / 0.32), 0 2px 8px rgb(27 36 31 / 0.08);
+  /* Elevation — surfaces are flat; only floating layers cast a close shadow */
+  --shadow-card: 0 1px 2px rgb(27 36 31 / 0.05);
+  --shadow-lift: 0 1px 2px rgb(27 36 31 / 0.06);
+  --shadow-pop: 0 16px 40px -16px rgb(27 36 31 / 0.28), 0 2px 6px rgb(27 36 31 / 0.06);
 
-  /* Motion — one signature curve plus a drawer curve, shared by every control */
+  /* Motion — quick and quiet; the same ease for every control */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);

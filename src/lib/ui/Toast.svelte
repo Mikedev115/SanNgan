@@ -17,13 +17,13 @@
     {@const current = toast.current}
     {#key current.id}
       <div
-        class="toast-panel glass pointer-events-auto flex w-full max-w-[min(92vw,420px)] items-center gap-2 rounded-full border border-border/70 py-2 pl-5 pr-2 text-sm text-ink shadow-pop"
+        class="toast-panel pointer-events-auto flex w-full max-w-[min(92vw,420px)] items-center gap-2 rounded-md border border-border bg-surface py-2 pl-4 pr-2 text-sm text-ink shadow-pop"
       >
         <p class="min-w-0 flex-1 break-words leading-relaxed">{current.text}</p>
         {#if current.actionLabel && current.onAction}
           <button
             type="button"
-            class="shrink-0 rounded-full px-3 py-1 text-sm font-medium text-accent transition-colors hover:bg-accent-soft max-lg:min-h-11 max-lg:px-3"
+            class="shrink-0 rounded-md px-2.5 py-1 text-[13px] font-medium text-accent transition-colors hover:bg-ink/5 max-lg:min-h-11 max-lg:px-3"
             onclick={() => handleAction(current.onAction)}
           >
             {current.actionLabel}
@@ -31,7 +31,7 @@
         {/if}
         <button
           type="button"
-          class="-my-1 inline-flex size-7 max-lg:size-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-accent-soft hover:text-ink"
+          class="-my-1 inline-flex size-7 max-lg:size-11 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-ink/5 hover:text-ink"
           aria-label="ปิดข้อความแจ้งเตือน"
           onclick={dismissToast}
         >
@@ -55,18 +55,18 @@
 
 <style>
   .toast-panel {
-    animation: toast-in 240ms var(--ease-out);
+    animation: toast-in 160ms ease-out;
   }
 
   @keyframes toast-in {
     from {
       opacity: 0;
-      transform: translateY(10px) scale(0.97);
+      transform: translateY(6px);
     }
 
     to {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
     }
   }
 

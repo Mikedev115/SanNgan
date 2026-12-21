@@ -9,13 +9,13 @@
 </script>
 
 <div
-  class="flex min-w-0 flex-col gap-1.5 rounded-3xl border border-border/70 bg-surface p-4 shadow-pop"
+  class="flex min-w-0 flex-col gap-1.5 rounded-lg border border-border bg-surface p-3 shadow-card"
   role="group"
   aria-label="ตัวอย่างการแจ้งเตือนบนมือถือ"
 >
   <div class="flex min-w-0 items-center gap-2">
     <span
-      class="flex size-6 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent"
+      class="flex size-6 shrink-0 items-center justify-center rounded-md bg-accent-soft text-accent"
       aria-hidden="true"
     >
       <svg

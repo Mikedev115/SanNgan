@@ -41,21 +41,18 @@
 </script>
 
 <section
-  class="flex w-full min-w-0 flex-col gap-5 px-4 py-6 md:px-7 xl:px-10"
+  class="flex w-full min-w-0 flex-col gap-4 px-4 py-4 md:px-6"
   aria-labelledby="minibase-view-title"
 >
   <header class="min-w-0">
-    <h1
-      id="minibase-view-title"
-      class="text-3xl font-semibold tracking-tight text-ink md:text-4xl md:leading-tight"
-    >
+    <h1 id="minibase-view-title" class="text-xl font-semibold tracking-tight text-ink">
       {heading}
     </h1>
-    <p class="mt-1.5 text-sm text-muted">{lead}</p>
+    <p class="mt-1 text-[13px] text-muted">{lead}</p>
   </header>
 
   <div
-    class="segmented max-w-full self-start overflow-x-auto"
+    class="flex min-w-0 items-center gap-1 border-b border-border"
     role="tablist"
     aria-label="มุมมองฐานข้อมูล"
   >
@@ -64,7 +61,10 @@
         id={`minibase-tab-${item.key}`}
         type="button"
         role="tab"
-        class="min-h-9 max-lg:min-h-11 px-4 py-1.5 text-sm"
+        class="-mb-px min-h-9 max-lg:min-h-11 border-b-2 px-3 py-1.5 text-[13px] font-medium whitespace-nowrap {tab ===
+        item.key
+          ? 'border-accent text-ink'
+          : 'border-transparent text-muted hover:text-ink'}"
         aria-selected={tab === item.key}
         aria-controls={`minibase-panel-${item.key}`}
         tabindex={tab === item.key ? 0 : -1}
@@ -92,7 +92,7 @@
           {#each VIEW_MODES as mode (mode.key)}
             <button
               type="button"
-              class="inline-flex min-h-8 max-lg:min-h-11 min-w-0 items-center px-4 py-1.5 text-xs sm:text-sm"
+              class="inline-flex min-h-8 max-lg:min-h-11 min-w-0 items-center px-2.5 py-1 text-xs"
               aria-pressed={viewMode === mode.key}
               onclick={() => (viewMode = mode.key)}
             >
@@ -101,9 +101,7 @@
           {/each}
         </div>
 
-        <span
-          class="tnum inline-flex shrink-0 items-center rounded-full border border-border/70 bg-surface px-3 py-1 text-xs font-medium text-muted"
-        >
+        <span class="tnum shrink-0 text-xs text-muted">
           {transactions.length} รายการ
         </span>
       </div>

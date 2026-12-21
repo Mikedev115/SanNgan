@@ -8,7 +8,7 @@
 
 {#if groups.length === 0}
   <div
-    class="flex flex-col items-center justify-center gap-1.5 rounded-3xl border border-dashed border-border bg-surface px-4 py-12 text-center"
+    class="flex flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-border bg-surface px-4 py-10 text-center"
   >
     <p class="text-sm font-medium text-ink">ยังไม่มีทรานแซกชัน</p>
     <p class="text-sm text-muted">รายการที่เพิ่มในฐานข้อมูลจะถูกจัดกลุ่มตามซัพพลายเออร์ที่นี่</p>
@@ -17,11 +17,11 @@
   <div class="flex min-w-0 flex-col gap-3">
     {#each groups as group (group.supplier.id)}
       <section
-        class="min-w-0 overflow-hidden rounded-3xl border border-border/70 bg-surface shadow-card"
+        class="min-w-0 overflow-hidden rounded-lg border border-border bg-surface"
         aria-labelledby={`supplier-group-${group.supplier.id}`}
       >
         <header
-          class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-border/70 bg-bg/60 px-4 py-3.5"
+          class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-border bg-bg/60 px-3 py-2.5"
         >
           <div class="min-w-0 flex-1 basis-48">
             <h2

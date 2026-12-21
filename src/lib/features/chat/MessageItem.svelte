@@ -41,29 +41,28 @@
 
 <article
   data-message-id={message.id}
-  class="flex min-w-0 gap-3 rounded-2xl border-l-4 px-2.5 py-2.5 transition-colors {mentionsMe
-    ? 'border-accent bg-accent-soft'
-    : 'border-transparent hover:bg-bg/40'} {highlighted ? 'ring-2 ring-accent' : ''}"
+  class="flex min-w-0 gap-2.5 rounded-md px-2 py-2 transition-colors {mentionsMe
+    ? 'bg-accent-soft'
+    : 'hover:bg-ink/[0.03]'} {highlighted ? 'ring-1 ring-accent' : ''}"
 >
   <span
-    class="flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold ring-1 ring-ink/5"
+    class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold"
     style={tone}
     aria-hidden="true">{initials(senderName)}</span
   >
   <div class="min-w-0 flex-1">
     <div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
-      <span class="truncate text-sm font-semibold text-ink">{senderName}</span>
+      <span class="truncate text-[13px] font-semibold text-ink">{senderName}</span>
       {#if isLine}
         <span
-          class="shrink-0 rounded-full bg-accent px-1.5 py-0.5 text-[9px] font-semibold uppercase leading-none tracking-wide text-surface"
+          class="shrink-0 rounded-sm border border-border px-1 py-px text-[9px] font-medium uppercase leading-none text-muted"
           >LINE</span
         >
       {/if}
       {#if mentionsMe}
-        <span
-          class="shrink-0 rounded-full bg-accent px-2 py-0.5 text-[10px] font-medium text-surface"
-          >กล่าวถึงคุณ</span
-        >
+        <span class="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-accent">
+          <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>กล่าวถึงคุณ
+        </span>
       {/if}
       <time class="tnum ml-auto shrink-0 text-xs text-muted" datetime={message.at}
         >{formatTime(message.at)}</time
@@ -81,7 +80,7 @@
       {#if thread}
         <button
           type="button"
-          class="btn-outline inline-flex min-h-8 max-lg:min-h-11 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-accent"
+          class="inline-flex min-h-7 max-lg:min-h-11 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-muted hover:bg-ink/5 hover:text-accent"
           onclick={() => onOpenThread(thread.id)}
         >
           <svg
@@ -102,7 +101,7 @@
       {/if}
       <button
         type="button"
-        class="btn-outline inline-flex min-h-8 max-lg:min-h-11 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-muted hover:text-accent focus-visible:text-accent"
+        class="inline-flex min-h-7 max-lg:min-h-11 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-muted hover:bg-ink/5 hover:text-ink focus-visible:text-ink"
         onclick={createTask}
       >
         <svg

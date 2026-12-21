@@ -25,10 +25,10 @@
 <div class="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4 xl:gap-4">
   {#each columns as column (column.status)}
     <section
-      class="flex min-w-0 flex-col rounded-3xl border border-border/70 bg-ink/[0.04]"
+      class="flex min-w-0 flex-col rounded-lg border border-border/70 bg-bg/50"
       aria-labelledby={`task-column-${column.status}`}
     >
-      <header class="flex min-w-0 items-center gap-2 border-b border-border/70 px-4 py-3">
+      <header class="flex min-w-0 items-center gap-2 border-b border-border/70 px-3 py-2">
         <span
           class="size-2 shrink-0 rounded-full {STATUS_DOT[column.status]}"
           aria-hidden="true"
@@ -38,17 +38,14 @@
           class="flex min-w-0 flex-1 items-center gap-2 text-sm font-semibold text-ink"
         >
           <span class="truncate">{column.label}</span>
-          <span
-            class="tnum shrink-0 rounded-full border border-border bg-surface px-1.5 py-px text-[11px] font-medium text-muted"
-            >{column.items.length}</span
-          >
+          <span class="tnum shrink-0 text-[11px] font-medium text-muted">{column.items.length}</span>
         </h2>
       </header>
 
-      <div class="flex min-w-0 flex-1 flex-col p-2.5">
+      <div class="flex min-w-0 flex-1 flex-col p-2">
         {#if column.items.length === 0}
           <p
-            class="flex flex-1 items-center justify-center rounded-2xl border border-dashed border-border px-3 py-6 text-center text-xs text-muted"
+            class="flex flex-1 items-center justify-center rounded-md border border-dashed border-border px-3 py-6 text-center text-xs text-muted"
           >
             ไม่มีงานในสถานะนี้
           </p>

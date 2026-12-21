@@ -41,12 +41,12 @@
   );
 </script>
 
-<!-- Nav icons carry their own small motion: chat dots bob while active, the task
-     check redraws on hover/active, and the database rows scan with a soft pulse. -->
+<!-- Nav icons answer on hover only: the chat dots bob once, the task check redraws,
+     and the database rows pulse once. Active state stays still. -->
 {#snippet navIcon(view: ViewKey)}
   {#if view === 'chat'}
     <svg
-      class="nav-icon size-5 shrink-0"
+      class="nav-icon size-[18px] shrink-0"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -63,7 +63,7 @@
     </svg>
   {:else if view === 'tasks'}
     <svg
-      class="nav-icon size-5 shrink-0"
+      class="nav-icon size-[18px] shrink-0"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -78,7 +78,7 @@
     </svg>
   {:else}
     <svg
-      class="nav-icon size-5 shrink-0"
+      class="nav-icon size-[18px] shrink-0"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -97,18 +97,18 @@
 {/snippet}
 
 <div class="flex h-dvh w-full overflow-hidden bg-bg text-ink">
-  <aside class="glass hidden w-60 shrink-0 flex-col border-r border-border/70 lg:flex">
-    <div class="flex h-16 shrink-0 items-center px-5">
+  <aside class="hidden w-52 shrink-0 flex-col border-r border-border bg-bg lg:flex">
+    <div class="flex h-14 shrink-0 items-center px-4">
       <BrandMark size="md" />
     </div>
 
-    <nav aria-label="เมนูหลัก" class="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto px-3 py-2">
+    <nav aria-label="เมนูหลัก" class="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2 py-2">
       {#each items as item (item.view)}
         <button
           type="button"
-          class="group relative flex w-full items-center gap-3 rounded-full px-3.5 py-2.5 text-left text-sm font-medium {item.active
-            ? 'nav-pill-active bg-accent-soft font-semibold text-accent'
-            : 'text-muted hover:bg-bg/70 hover:text-ink'}"
+          class="group relative flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-[13px] font-medium {item.active
+            ? 'bg-accent-soft font-semibold text-accent'
+            : 'text-muted hover:bg-ink/5 hover:text-ink'}"
           aria-current={item.active ? 'page' : undefined}
           onclick={() => navigate(item.view)}
         >
@@ -118,15 +118,15 @@
       {/each}
     </nav>
 
-    <div class="flex shrink-0 items-center gap-3 border-t border-border/70 px-4 py-3.5">
+    <div class="flex shrink-0 items-center gap-2.5 border-t border-border px-3 py-3">
       <span
-        class="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-surface"
+        class="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-[11px] font-semibold text-surface"
         aria-hidden="true"
       >
         {initials}
       </span>
       <span class="min-w-0 flex-1">
-        <span class="block truncate text-sm font-medium text-ink">{me.name}</span>
+        <span class="block truncate text-[13px] font-medium text-ink">{me.name}</span>
         <span class="block truncate text-xs text-muted">{deptLabel}</span>
       </span>
     </div>
@@ -139,20 +139,20 @@
 
     <nav
       aria-label="เมนูหลัก"
-      class="glass shrink-0 border-t border-border/70 pb-[env(safe-area-inset-bottom,0px)] lg:hidden"
+      class="shrink-0 border-t border-border bg-surface pb-[env(safe-area-inset-bottom,0px)] lg:hidden"
     >
-      <div class="flex h-16 items-stretch px-2">
+      <div class="flex h-14 items-stretch px-2">
         {#each items as item (item.view)}
           <button
             type="button"
-            class="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-xs font-medium {item.active
+            class="flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-1 text-[11px] font-medium {item.active
               ? 'text-accent'
               : 'text-muted hover:text-ink'}"
             aria-current={item.active ? 'page' : undefined}
             onclick={() => navigate(item.view)}
           >
             <span
-              class="flex h-8 w-14 items-center justify-center rounded-full transition-colors {item.active
+              class="flex h-7 w-12 items-center justify-center rounded-md transition-colors {item.active
                 ? 'bg-accent-soft'
                 : ''}"
             >
@@ -167,20 +167,14 @@
 </div>
 
 <style>
-  .nav-pill-active {
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.55),
-      0 1px 2px rgb(27 36 31 / 0.06);
-  }
-
   main > :global(*) {
-    animation: page-in 280ms var(--ease-out);
+    animation: page-in 160ms ease-out;
   }
 
   @keyframes page-in {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(4px);
     }
 
     to {
@@ -197,7 +191,7 @@
     opacity: 0;
     transform-box: fill-box;
     transform-origin: center;
-    transition: opacity 180ms ease;
+    transition: opacity 150ms ease;
   }
 
   .ni-check {
@@ -207,54 +201,33 @@
   @media (prefers-reduced-motion: no-preference) {
     :global(button[aria-current='page']) .ni-dot {
       opacity: 1;
-      animation: ni-bob 1.5s var(--ease-in-out) infinite;
-    }
-
-    :global(button[aria-current='page']) .ni-dot-2 {
-      animation-delay: 0.16s;
-    }
-
-    :global(button[aria-current='page']) .ni-dot-3 {
-      animation-delay: 0.32s;
     }
 
     :global(button[aria-current='page']) .ni-check,
     button:hover .ni-check {
-      animation: ni-draw 520ms var(--ease-out) both;
-    }
-
-    :global(button[aria-current='page']) .ni-row-1 {
-      animation: ni-row 1.7s var(--ease-in-out) infinite;
-    }
-
-    :global(button[aria-current='page']) .ni-row-2 {
-      animation: ni-row 1.7s var(--ease-in-out) 0.35s infinite;
-    }
-
-    :global(button[aria-current='page']) .ni-row {
-      transform-box: fill-box;
+      animation: ni-draw 420ms var(--ease-out) both;
     }
 
     @media (hover: hover) and (pointer: fine) {
       button:hover .ni-dot {
         opacity: 1;
-        animation: ni-bob 1.1s var(--ease-in-out) infinite;
+        animation: ni-bob 700ms var(--ease-out) 1;
       }
 
       button:hover .ni-dot-2 {
-        animation-delay: 0.12s;
+        animation-delay: 70ms;
       }
 
       button:hover .ni-dot-3 {
-        animation-delay: 0.24s;
+        animation-delay: 140ms;
       }
 
       button:hover .ni-row {
-        animation: ni-row 1.2s var(--ease-in-out) infinite;
+        animation: ni-row 800ms var(--ease-out) 1;
       }
 
       button:hover .ni-row-2 {
-        animation-delay: 0.25s;
+        animation-delay: 120ms;
       }
     }
   }
@@ -266,15 +239,18 @@
   }
 
   @keyframes ni-bob {
-    0%,
-    55%,
-    100% {
+    0% {
       transform: translateY(0);
-      opacity: 0.6;
+      opacity: 0.55;
     }
 
-    25% {
-      transform: translateY(-2.4px);
+    45% {
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateY(0);
       opacity: 1;
     }
   }
@@ -290,12 +266,12 @@
   }
 
   @keyframes ni-row {
-    0%,
-    100% {
-      opacity: 0.4;
+    0% {
+      opacity: 0.35;
     }
 
-    45% {
+    55%,
+    100% {
       opacity: 1;
     }
   }

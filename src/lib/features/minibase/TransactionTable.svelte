@@ -57,10 +57,10 @@
       <li class="min-w-0">
         <button
           type="button"
-          class="card lift flex w-full min-w-0 flex-col gap-1.5 rounded-2xl p-3.5 text-left {nav
+          class="card lift flex w-full min-w-0 flex-col gap-1.5 rounded-lg p-3 text-left {nav
             .activeTransactionId === tx.id
             ? 'border-accent bg-accent-soft'
-            : 'hover:border-accent'}"
+            : ''}"
           aria-current={nav.activeTransactionId === tx.id ? 'true' : undefined}
           onclick={() => openTransaction(tx)}
         >
@@ -111,7 +111,7 @@
 {:else}
   <div
     class="min-w-0 {showHeader
-      ? 'overflow-clip rounded-3xl border border-border/70 bg-surface shadow-card'
+      ? 'overflow-clip rounded-lg border border-border bg-surface'
       : ''}"
   >
     <table class="w-full border-separate border-spacing-0 text-left text-sm">

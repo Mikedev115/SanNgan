@@ -28,7 +28,7 @@
 {#if isMobile}
   <ul class="flex min-w-0 flex-col gap-2" aria-label="รายชื่อซัพพลายเออร์">
     {#each rows as row (row.supplier.id)}
-      <li class="card min-w-0 rounded-2xl p-3.5">
+      <li class="card min-w-0 rounded-lg p-3">
         <div class="flex min-w-0 items-center justify-between gap-2">
           <span class="font-mono text-xs font-medium text-muted">{row.supplier.code}</span>
           <span
@@ -59,7 +59,7 @@
     {/each}
   </ul>
 {:else}
-  <div class="min-w-0 overflow-clip rounded-3xl border border-border/70 bg-surface shadow-card">
+  <div class="min-w-0 overflow-clip rounded-lg border border-border bg-surface">
     <table class="w-full border-separate border-spacing-0 text-left text-sm">
       <thead>
         <tr>

@@ -105,36 +105,32 @@
   <div
     class="flex h-full min-h-0 min-w-0 flex-col items-center justify-center gap-2 bg-bg px-6 text-center"
   >
-    <span
-      class="mb-1 flex size-14 items-center justify-center rounded-full bg-accent-soft text-accent shadow-card"
+    <svg
+      class="size-7 text-muted"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
       aria-hidden="true"
+      focusable="false"
     >
-      <svg
-        class="size-7"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.75"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        focusable="false"
-      >
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
-      </svg>
-    </span>
-    <p class="text-sm font-medium text-ink">เลือกห้องแชท</p>
-    <p class="text-sm text-muted">เลือกห้องจากรายการเพื่อเริ่มอ่านข้อความ</p>
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
+    </svg>
+    <p class="text-[13px] font-medium text-ink">เลือกห้องแชท</p>
+    <p class="text-[13px] text-muted">เลือกห้องจากรายการเพื่อเริ่มอ่านข้อความ</p>
   </div>
 {:else}
   <div class="flex h-full min-h-0 min-w-0 flex-col bg-surface">
     {#if room.kind === 'line'}
       <LineBridgeHeader {room} {onBack} />
     {:else}
-    <header class="glass flex min-w-0 shrink-0 items-center gap-3 border-b border-border/70 px-3 py-2.5 md:px-4">
+    <header class="flex min-w-0 shrink-0 items-center gap-2.5 border-b border-border bg-surface px-3 py-2 md:px-4">
       {#if onBack}
         <button
           type="button"
-          class="flex size-9 max-lg:size-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-bg hover:text-ink"
+          class="flex size-8 max-lg:size-11 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-ink/5 hover:text-ink"
           aria-label="กลับไปรายการแชท"
           onclick={onBack}
         >
@@ -154,12 +150,12 @@
         </button>
       {/if}
       <span
-        class="flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold ring-1 ring-ink/5"
+        class="flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold"
         style={roomTone}
         aria-hidden="true">{roomInitials(room.name)}</span
       >
       <div class="min-w-0 flex-1">
-        <h2 class="truncate text-base font-semibold text-ink">{room.name}</h2>
+        <h2 class="truncate text-sm font-semibold text-ink">{room.name}</h2>
         <p class="truncate text-xs text-muted">{subtitle}</p>
       </div>
     </header>
@@ -175,9 +171,9 @@
         {#each list as message, index (message.id)}
           {#if index === 0 || bangkokDayKey(message.at) !== bangkokDayKey(list[index - 1].at)}
             <div class="my-3 flex items-center gap-3 px-2 text-xs font-medium text-muted">
-              <span class="h-px flex-1 bg-border/70" aria-hidden="true"></span>
-              <span class="rounded-full bg-bg px-2.5 py-0.5">{formatDayLabel(message.at, NOW)}</span>
-              <span class="h-px flex-1 bg-border/70" aria-hidden="true"></span>
+              <span class="h-px flex-1 bg-border" aria-hidden="true"></span>
+              <span>{formatDayLabel(message.at, NOW)}</span>
+              <span class="h-px flex-1 bg-border" aria-hidden="true"></span>
             </div>
           {/if}
           <MessageItem

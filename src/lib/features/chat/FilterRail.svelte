@@ -50,15 +50,15 @@
 
 <nav
   aria-label="ตัวกรองแชท"
-  class="flex h-full w-16 shrink-0 flex-col gap-1.5 overflow-y-auto border-r border-border/70 bg-surface/60 px-1.5 py-2.5 xl:w-[84px]"
+  class="flex h-full w-16 shrink-0 flex-col gap-1 overflow-y-auto border-r border-border bg-bg px-1.5 py-2 xl:w-[76px]"
 >
   {#each FILTER_OPTIONS as option (option.key)}
     <button
       type="button"
-      class="filter-btn flex w-full flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2.5 text-[10px] font-medium leading-tight max-lg:min-h-11 {active ===
+      class="filter-btn flex w-full flex-col items-center justify-center gap-1 rounded-md px-1 py-2 text-[10px] font-medium leading-tight max-lg:min-h-11 {active ===
       option.key
-        ? 'bg-accent-soft text-accent shadow-[inset_0_1px_0_rgb(255_255_255/0.55)]'
-        : 'text-muted hover:bg-bg/80 hover:text-ink'}"
+        ? 'bg-accent-soft text-accent'
+        : 'text-muted hover:bg-ink/5 hover:text-ink'}"
       aria-pressed={active === option.key}
       aria-label={`${option.label} (${counts[option.key]})`}
       title={`${option.label} (${counts[option.key]})`}

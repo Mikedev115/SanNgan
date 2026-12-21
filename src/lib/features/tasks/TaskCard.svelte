@@ -26,9 +26,9 @@
 
 <button
   type="button"
-  class="card lift flex w-full min-w-0 flex-col gap-2 rounded-2xl p-3.5 text-left {active
+  class="card lift flex w-full min-w-0 flex-col gap-1.5 rounded-lg p-3 text-left {active
     ? 'border-accent bg-accent-soft'
-    : 'hover:border-accent'}"
+    : ''}"
   aria-current={active ? 'true' : undefined}
   onclick={openTask}
 >
@@ -38,7 +38,7 @@
     >
     {#if sourceRoomName}
       <span
-        class="inline-flex min-w-0 items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent"
+        class="inline-flex min-w-0 items-center gap-1 rounded-sm bg-accent-soft px-1.5 py-0.5 text-[10px] font-medium text-accent"
       >
         <svg
           class="size-3 shrink-0"

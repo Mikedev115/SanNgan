@@ -38,45 +38,41 @@
 
 <div class="flex h-full min-h-0 min-w-0 flex-col">
   {#if rooms.length === 0}
-    <div class="flex flex-1 flex-col items-center justify-center gap-2.5 px-6 py-10 text-center">
-      <span
-        class="flex size-12 items-center justify-center rounded-full bg-accent-soft text-accent"
+    <div class="flex flex-1 flex-col items-center justify-center gap-2 px-6 py-10 text-center">
+      <svg
+        class="size-6 text-muted"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
         aria-hidden="true"
+        focusable="false"
       >
-        <svg
-          class="size-6"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.75"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          focusable="false"
-        >
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
-        </svg>
-      </span>
-      <p class="text-sm text-muted">{EMPTY_HINT[filter]}</p>
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
+      </svg>
+      <p class="text-[13px] text-muted">{EMPTY_HINT[filter]}</p>
     </div>
   {:else}
     <ul
       bind:this={listEl}
-      class="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2 py-2"
+      class="flex min-h-0 flex-1 flex-col gap-px overflow-y-auto px-1.5 py-1.5"
       aria-label="รายการห้องแชท"
     >
       {#each rooms as room (room.id)}
         <li class="shrink-0">
           <button
             type="button"
-            class="flex w-full min-w-0 items-start gap-3 rounded-2xl px-2.5 py-2.5 text-left {activeRoomId ===
+            class="flex w-full min-w-0 items-start gap-2.5 rounded-md px-2 py-2 text-left {activeRoomId ===
             room.id
-              ? 'bg-accent-soft shadow-[inset_0_1px_0_rgb(255_255_255/0.55)]'
-              : 'hover:bg-bg/70'}"
+              ? 'bg-accent-soft'
+              : 'hover:bg-ink/5'}"
             aria-current={activeRoomId === room.id ? 'true' : undefined}
             onclick={() => onSelect(room.id)}
           >
             <span
-              class="flex size-10 shrink-0 items-center justify-center rounded-full text-xs font-semibold ring-1 ring-ink/5"
+              class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold"
               style={avatarStyle(avatarTone(room.id))}
               aria-hidden="true">{roomInitials(room.name)}</span
             >
@@ -89,7 +85,7 @@
                 >
                 {#if room.kind === 'line'}
                   <span
-                    class="shrink-0 rounded-full bg-accent px-1.5 py-0.5 text-[9px] font-semibold uppercase leading-none tracking-wide text-surface"
+                    class="shrink-0 rounded-sm border border-border px-1 py-px text-[9px] font-medium uppercase leading-none text-muted"
                     >LINE</span
                   >
                 {/if}

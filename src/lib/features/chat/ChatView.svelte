@@ -91,7 +91,7 @@
 
   {#if isMobile}
     <div
-      class="thin-scroll glass flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-border/70 px-3 py-2"
+      class="thin-scroll flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-border bg-bg px-3 py-2"
       role="group"
       aria-label="ตัวกรองแชท"
     >
@@ -116,7 +116,7 @@
 
     {#if !isMobile || !nav.activeRoomId}
       <div
-        class="flex min-h-0 min-w-0 flex-1 flex-col border-r border-border/70 bg-surface md:w-60 md:flex-none xl:w-[232px] min-[1360px]:w-[248px]"
+        class="flex min-h-0 min-w-0 flex-1 flex-col border-r border-border bg-surface md:w-60 md:flex-none xl:w-[232px] min-[1360px]:w-[248px]"
       >
         <RoomList
           rooms={filteredRooms}
@@ -138,13 +138,13 @@
             <button
               type="button"
               tabindex="-1"
-              class="absolute inset-0 h-full w-full cursor-default bg-ink/35 backdrop-blur-[2px]"
+              class="absolute inset-0 h-full w-full cursor-default bg-ink/35"
               aria-label="ปิดเธรด"
               data-thread-backdrop
               onclick={closeThread}
             ></button>
             <div
-              class="relative flex h-full w-[372px] max-w-[90%] min-w-0 flex-col border-l border-border/70 bg-surface shadow-pop"
+              class="relative flex h-full w-[372px] max-w-[90%] min-w-0 flex-col border-l border-border bg-surface shadow-pop"
             >
               <ThreadPanel modal />
             </div>
@@ -155,7 +155,7 @@
 
     {#if isDesktop && activeThread}
       <div
-        class="flex min-h-0 w-[344px] min-w-0 shrink-0 flex-col border-l border-border/70 bg-surface"
+        class="flex min-h-0 w-[344px] min-w-0 shrink-0 flex-col border-l border-border bg-surface"
       >
         <ThreadPanel />
       </div>

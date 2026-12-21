@@ -75,7 +75,7 @@
       {#if onClose}
         <button
           type="button"
-          class="-mr-1 flex size-10 max-lg:size-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-bg hover:text-ink"
+          class="-mr-1 flex size-8 max-lg:size-11 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-ink/5 hover:text-ink"
           aria-label="ปิดแผง AI Chaser"
           onclick={onClose}
         >
@@ -98,10 +98,7 @@
     <p class="text-sm text-muted">AI ตรวจงานที่เลยกำหนดแล้วจิกถึงมือถือ</p>
   </header>
 
-  <section
-    class="card min-w-0 rounded-3xl p-4"
-    aria-label="รายการงานค้าง"
-  >
+  <section class="card min-w-0 rounded-lg p-3" aria-label="รายการงานค้าง">
     <div class="flex min-w-0 items-center justify-between gap-2">
       <h3 class="text-sm font-semibold text-ink">งานที่เลยกำหนด</h3>
       <span class="tnum shrink-0 text-xs text-muted">{count} รายการ</span>
@@ -109,7 +106,7 @@
 
     {#if rows.length === 0}
       <div
-        class="mt-2.5 flex min-w-0 items-start gap-2.5 rounded-lg border border-dashed border-border bg-bg px-3 py-3"
+        class="mt-2.5 flex min-w-0 items-start gap-2.5 rounded-md border border-dashed border-border bg-bg px-3 py-2.5"
       >
         <span
           class="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent"
@@ -136,7 +133,7 @@
           <li class="min-w-0">
             <button
               type="button"
-              class="flex w-full min-w-0 flex-col gap-1 rounded-2xl border border-border/70 bg-bg px-3 py-2.5 text-left transition-colors hover:border-accent hover:bg-accent-soft/40"
+              class="flex w-full min-w-0 flex-col gap-1 rounded-md border border-border bg-bg px-2.5 py-2 text-left transition-colors hover:border-border-strong hover:bg-surface"
               aria-current={nav.activeTaskId === row.task.id ? 'true' : undefined}
               onclick={() => openTask(row.task.id)}
             >
@@ -169,7 +166,7 @@
 
   <button
     type="button"
-    class="btn-primary inline-flex min-h-10 max-lg:min-h-11 w-full items-center justify-center rounded-full px-4 py-2.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
+    class="btn-primary inline-flex min-h-10 max-lg:min-h-11 w-full items-center justify-center rounded-md px-3 py-2 text-[13px] font-medium disabled:cursor-not-allowed"
     disabled={sent || count === 0}
     onclick={sendReminder}
   >
